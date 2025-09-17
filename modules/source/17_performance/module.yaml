@@ -1,0 +1,22 @@
+name: "Performance Analysis"
+number: 17
+description: "ML Systems performance analysis with Roofline modeling, FLOPS counting, and benchmarking tools"
+difficulty: "⭐⭐⭐⭐⭐"
+time_estimate: "6-8 hours"
+prerequisites: 
+  - "tensor"
+  - "training" 
+  - "benchmarking"
+learning_objectives:
+  - "Understand computational intensity and memory bandwidth bottlenecks"
+  - "Apply Roofline model analysis to neural network architectures"
+  - "Profile memory usage and computational efficiency"
+  - "Compare model performance across different architectures"
+  - "Optimize models based on performance analysis insights"
+topics:
+  - "Roofline Model Analysis"
+  - "FLOPS Counting and Arithmetic Intensity"
+  - "Memory Bandwidth Analysis"
+  - "Model Comparison and Benchmarking"
+  - "Performance Optimization Strategies"
+tags: ["mlsystems", "performance", "roofline", "profiling", "optimization"]
