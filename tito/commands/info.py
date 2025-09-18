@@ -31,41 +31,42 @@ class InfoCommand(BaseCommand):
         console = self.console
         self.print_banner()
         console.print()
-        
+
         # System Information Panel
         info_text = Text()
         info_text.append(f"Python: {sys.version.split()[0]}\n", style="cyan")
         info_text.append(f"Platform: {sys.platform}\n", style="cyan")
         info_text.append(f"Working Directory: {os.getcwd()}\n", style="cyan")
-        
-        # Virtual environment check
-        venv_path = Path(".venv")
-        venv_exists = venv_path.exists()
-        in_venv = (
-            os.environ.get('VIRTUAL_ENV') is not None or
-            (hasattr(sys, 'base_prefix') and sys.base_prefix != sys.prefix) or
-            hasattr(sys, 'real_prefix')
-        )
-        
-        if venv_exists and in_venv:
-            venv_style = "green"
-            venv_icon = "✅"
-            venv_status = "Ready & Active"
-        elif venv_exists:
-            venv_style = "yellow"
-            venv_icon = "✅"
-            venv_status = "Ready (Not Active)"
-        else:
-            venv_style = "red"
-            venv_icon = "❌"
-            venv_status = "Not Found"
-        
-        info_text.append(f"Virtual Environment: {venv_icon} ", style=venv_style)
-        info_text.append(venv_status, style=f"bold {venv_style}")
-        
+
+        ## DON'T check virtual environment - Possible to use conda or other lcoation for venv
+        # # Virtual environment check
+        # venv_path = Path(".venv")
+        # venv_exists = venv_path.exists()
+        # in_venv = (
+        #     os.environ.get('VIRTUAL_ENV') is not None or
+        #     (hasattr(sys, 'base_prefix') and sys.base_prefix != sys.prefix) or
+        #     hasattr(sys, 'real_prefix')
+        # )
+
+        # if venv_exists and in_venv:
+        #     venv_style = "green"
+        #     venv_icon = "✅"
+        #     venv_status = "Ready & Active"
+        # elif venv_exists:
+        #     venv_style = "yellow"
+        #     venv_icon = "✅"
+        #     venv_status = "Ready (Not Active)"
+        # else:
+        #     venv_style = "red"
+        #     venv_icon = "❌"
+        #     venv_status = "Not Found"
+
+        # info_text.append(f"Virtual Environment: {venv_icon} ", style=venv_style)
+        # info_text.append(venv_status, style=f"bold {venv_style}")
+
         console.print(Panel(info_text, title="📋 System Information", border_style="bright_blue"))
         console.print()
-        
+
         # Course Navigation Panel
         nav_text = Text()
         nav_text.append("📖 Course Overview: ", style="dim")
@@ -74,10 +75,10 @@ class InfoCommand(BaseCommand):
         nav_text.append("COURSE_GUIDE.md\n", style="cyan underline")
         nav_text.append("🚀 Start Here: ", style="dim")
         nav_text.append("modules/setup/README.md", style="cyan underline")
-        
+
         console.print(Panel(nav_text, title="📋 Course Navigation", border_style="bright_green"))
         console.print()
-        
+
         # Command Reference Panel
         cmd_text = Text()
         cmd_text.append("📊 Module Status: ", style="dim")
@@ -88,9 +89,9 @@ class InfoCommand(BaseCommand):
         cmd_text.append("tito module export --all\n", style="bold cyan")
         cmd_text.append("🩺 Check Environment: ", style="dim")
         cmd_text.append("tito system doctor", style="bold cyan")
-        
+
         console.print(Panel(cmd_text, title="📋 Quick Commands", border_style="bright_magenta"))
-        
+
         # Optionally show hello message or architecture
         if args.hello and self.check_setup_status() == "✅ Implemented":
             try:
@@ -100,7 +101,7 @@ class InfoCommand(BaseCommand):
                 console.print(Panel(hello_text, style="bright_red", padding=(1, 2)))
             except ImportError:
                 pass
-        
+
         if args.show_architecture:
             console.print()
             arch_tree = Tree("🏗️ TinyTorch System Architecture", style="bold blue")
@@ -123,7 +124,7 @@ class InfoCommand(BaseCommand):
             system_branch.add("profiler.py - Performance measurement", style="dim")
             system_branch.add("mlops.py - Production monitoring", style="dim")
             console.print(Panel(arch_tree, title="🏗️ System Architecture", border_style="bright_blue"))
-        
+
         return 0
 
     def print_banner(self):
@@ -135,4 +136,4 @@ class InfoCommand(BaseCommand):
             from tinytorch.core.utils import hello_tinytorch
             return "✅ Implemented"
         except ImportError:
-            return "❌ Not Implemented" 
+            return "❌ Not Implemented"
